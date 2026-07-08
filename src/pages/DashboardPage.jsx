@@ -172,12 +172,12 @@ export default function DashboardPage() {
             </div>
             <h1 className="welcome__title">AI Regulatory Compliance Agent</h1>
             <p className="welcome__description">
-              Describe a company and our AI agents will analyse it against stored
-              government regulations to identify compliance gaps, risk levels,
-              and remediation steps.
+              {history.length > 0
+                ? 'Welcome back! Select a past analysis from the sidebar to review its results, or start a fresh one.'
+                : 'Describe a company and our AI agents will analyse it against stored government regulations to identify compliance gaps, risk levels, and remediation steps.'}
             </p>
             <button className="btn btn-primary btn--lg" onClick={handleNewAnalysis}>
-              Start Your First Analysis
+              {history.length > 0 ? '＋ Start a New Analysis' : 'Start Your First Analysis'}
             </button>
           </section>
         )}
