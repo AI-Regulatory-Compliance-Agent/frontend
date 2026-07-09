@@ -222,10 +222,33 @@ export default function CompanyForm({ onSubmit, loading, prefillData, error }) {
       };
     });
 
+  // "None" is mutually exclusive with every other option: picking None
+  // clears the rest, and picking anything else clears None. Applies to
+  // any field that has a "none" sentinel (currently data_types).
+  const toggleWithNone = (field, value) =>
+    setForm((prev) => {
+      const arr = prev[field];
+      const has = arr.includes(value);
+      if (value === 'none') {
+        // Toggle None on (clearing all others) or off.
+        return { ...prev, [field]: has ? [] : ['none'] };
+      }
+      // Toggle a real option, always dropping None.
+      const withoutNone = arr.filter((v) => v !== 'none');
+      return {
+        ...prev,
+        [field]: has
+          ? withoutNone.filter((v) => v !== value)
+          : [...withoutNone, value],
+      };
+    });
+
   const addCustomItem = (field, value, setter) => {
     const trimmed = value.trim();
     if (trimmed && !form[field].includes(trimmed)) {
-      updateField(field, [...form[field], trimmed]);
+      // Adding a concrete value is incompatible with "None".
+      const base = form[field].filter((v) => v !== 'none');
+      updateField(field, [...base, trimmed]);
       setter('');
     }
   };
@@ -486,7 +509,7 @@ export default function CompanyForm({ onSubmit, loading, prefillData, error }) {
                   className={`form-checkbox-label${form.data_types.includes(dt.value) ? ' checked' : ''}`}
                 >
                   <input type="checkbox" checked={form.data_types.includes(dt.value)}
-                    onChange={() => { if (dt.value !== 'other') toggleArrayItem('data_types', dt.value); }} />
+                    onChange={() => { if (dt.value !== 'other') toggleWithNone('data_types', dt.value); }} />
                   {dt.label}
                 </label>
               ))}

@@ -476,13 +476,17 @@ a:hover { color: var(--color-primary-500); }
   transition: margin-left var(--transition-normal);
 }
 
-/* Mobile sidebar backdrop */
+/* Mobile sidebar backdrop.
+   MUST sit below the sidebar (--z-sidebar: 100) so the dark blur dims the
+   main content while the sidebar itself stays fully lit and interactive on
+   top. Using --z-overlay (150) here painted the backdrop OVER the open
+   sidebar, so the menu appeared behind frosted glass on mobile. */
 .sidebar-backdrop {
   display: none;
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.6);
-  z-index: var(--z-overlay);
+  z-index: calc(var(--z-sidebar) - 1);
   backdrop-filter: blur(2px);
 }
 .sidebar-backdrop.is-visible { display: block; }
