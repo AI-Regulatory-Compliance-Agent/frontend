@@ -491,12 +491,15 @@ a:hover { color: var(--color-primary-500); }
 }
 .sidebar-backdrop.is-visible { display: block; }
 
-/* Hamburger toggle (mobile only — hidden on desktop) */
+/* Hamburger / close toggle (mobile only — hidden on desktop).
+   Anchored top-RIGHT so it never overlaps the sidebar logo/header,
+   which sits on the left. The panel still slides in from the left;
+   the toggle floats over the backdrop strip on the right when open. */
 .sidebar-hamburger {
   display: none;
   position: fixed;
   top: var(--space-4);
-  left: var(--space-4);
+  right: var(--space-4);
   z-index: calc(var(--z-sidebar) + 1);
   padding: var(--space-2) var(--space-3);
   background: var(--color-bg-surface);
@@ -1517,7 +1520,7 @@ a:hover { color: var(--color-primary-500); }
   .app-layout__main {
     margin-left: 0;
     padding: var(--space-4);
-    padding-top: var(--space-12); /* headroom for hamburger */
+    padding-top: var(--space-16); /* headroom clears the fixed top-right toggle */
   }
 
   .sidebar {
@@ -1546,7 +1549,7 @@ a:hover { color: var(--color-primary-500); }
   .app-layout__main {
     margin-left: 0;
     padding: var(--space-6);
-    padding-top: var(--space-12);
+    padding-top: var(--space-16); /* headroom clears the fixed top-right toggle */
   }
 
   .sidebar {
