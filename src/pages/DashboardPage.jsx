@@ -140,6 +140,26 @@ export default function DashboardPage() {
         {sidebarOpen ? '✕' : '☰'}
       </button>
 
+      {/* Floating theme toggle — mobile only (CSS), and only while the
+          drawer is closed. On desktop/tablet the sidebar footer toggle is
+          always visible; when the drawer is open its footer toggle applies,
+          so hiding this avoids overlapping the sidebar logo. */}
+      {!sidebarOpen && (
+        <button
+          className="theme-toggle-floating"
+          onClick={() => {
+            const isLight = document.documentElement.classList.toggle('light-theme');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+          }}
+          title="Toggle colour theme"
+          aria-label="Toggle colour theme"
+          type="button"
+        >
+          <span className="theme-icon-dark" aria-hidden>☀️</span>
+          <span className="theme-icon-light" aria-hidden>🌙</span>
+        </button>
+      )}
+
       {/* Sidebar */}
       <Sidebar
         id="sidebar"

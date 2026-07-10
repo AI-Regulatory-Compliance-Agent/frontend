@@ -516,6 +516,31 @@ a:hover { color: var(--color-primary-500); }
   border-color: var(--color-primary-500);
 }
 
+/* Floating theme toggle — mobile only. Mirrors the hamburger's look and
+   sits top-LEFT (hamburger is top-right), so on small screens the theme
+   switch is one tap away instead of buried in the drawer footer. Hidden
+   at >=768px, where the sidebar (with its footer toggle) is always shown. */
+.theme-toggle-floating {
+  display: none;
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: calc(var(--z-sidebar) + 1);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.theme-toggle-floating:hover {
+  background: var(--color-bg-elevated);
+  border-color: var(--color-primary-500);
+}
+
 /* Page section wrappers */
 .page-header {
   display: flex;
@@ -1532,6 +1557,7 @@ a:hover { color: var(--color-primary-500); }
   .sidebar.is-open { transform: translateX(0); }
 
   .sidebar-hamburger { display: flex; align-items: center; }
+  .theme-toggle-floating { display: flex; align-items: center; }
 
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
 
@@ -1560,6 +1586,7 @@ a:hover { color: var(--color-primary-500); }
   .sidebar.is-open { transform: translateX(0); }
 
   .sidebar-hamburger { display: flex; align-items: center; }
+  .theme-toggle-floating { display: flex; align-items: center; }
 
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
 
