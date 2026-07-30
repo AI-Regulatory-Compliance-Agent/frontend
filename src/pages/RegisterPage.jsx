@@ -16,6 +16,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import ThemeIcon from '../components/ThemeIcon';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -72,8 +73,7 @@ export default function RegisterPage() {
         type="button"
         aria-label="Toggle colour theme"
       >
-        <span className="theme-icon-dark" aria-hidden>☀️</span>
-        <span className="theme-icon-light" aria-hidden>🌙</span>
+        <ThemeIcon />
       </button>
 
       <section className="auth__card card-glass" aria-label="Create account">

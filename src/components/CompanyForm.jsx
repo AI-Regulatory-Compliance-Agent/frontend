@@ -176,6 +176,8 @@ export default function CompanyForm({ onSubmit, loading, prefillData, error }) {
   const [complianceInput, setComplianceInput] = useState('');
   const [customDataType, setCustomDataType] = useState('');
   const [customRegion, setCustomRegion] = useState('');
+  // Client-side validation error, shown in the same banner as server errors.
+  const [validationError, setValidationError] = useState('');
 
   const [uploadedFiles, setUploadedFiles] = useState([]);
   const [uploadedDocIds, setUploadedDocIds] = useState([]);
@@ -339,22 +341,44 @@ export default function CompanyForm({ onSubmit, loading, prefillData, error }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Friendly client-side checks for the required fields, so an empty
+    // form gives a clear message instead of a raw backend validation error.
+    const name = form.target_company_name.trim();
+    const desc = form.business_description.trim();
+    if (!name) {
+      setValidationError(
+        isExternal ? 'Please enter the target company name.' : 'Please enter your company name.'
+      );
+      return;
+    }
+    if (desc.length < 10) {
+      setValidationError('Please add a business description of at least 10 characters.');
+      return;
+    }
+
+    setValidationError('');
     onSubmit({
       ...form,
+      target_company_name: name,
+      business_description: desc,
       processes_payments: form.data_types.includes('financial'),
       stores_health_data: form.data_types.includes('health'),
       uploaded_document_ids: uploadedDocIds,
     });
   };
 
+  // Show the client-side validation message if present, else the server error.
+  const bannerError = validationError || error;
+
   return (
     <form onSubmit={handleSubmit} className="animate-fade-in" noValidate>
 
       {/* ── Submit error ─────────────────────────── */}
-      {error && (
+      {bannerError && (
         <div className="auth__error" role="alert" style={{ marginBottom: 'var(--space-6)' }}>
           <span aria-hidden>⚠️</span>
-          <span>{error}</span>
+          <span>{bannerError}</span>
         </div>
       )}
 

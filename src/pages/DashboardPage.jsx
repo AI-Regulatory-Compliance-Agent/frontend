@@ -23,6 +23,7 @@ import Sidebar from '../components/Sidebar';
 import RiskDashboard from '../components/RiskDashboard';
 import ReportDownload from '../components/ReportDownload';
 import AnalysisPage from './AnalysisPage';
+import ThemeIcon from '../components/ThemeIcon';
 import { useAnalysis } from '../hooks/useAnalysis';
 
 export default function DashboardPage() {
@@ -155,8 +156,7 @@ export default function DashboardPage() {
           aria-label="Toggle colour theme"
           type="button"
         >
-          <span className="theme-icon-dark" aria-hidden>☀️</span>
-          <span className="theme-icon-light" aria-hidden>🌙</span>
+          <ThemeIcon />
         </button>
       )}
 

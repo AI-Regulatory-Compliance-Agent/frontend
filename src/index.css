@@ -1534,9 +1534,13 @@ a:hover { color: var(--color-primary-500); }
 
 /* Theme toggle icons */
 .theme-icon-light { display: none; }
-.theme-icon-dark  { display: inline; }
-.light-theme .theme-icon-light { display: inline; }
+.theme-icon-dark  { display: inline-flex; align-items: center; }
+.light-theme .theme-icon-light { display: inline-flex; align-items: center; }
 .light-theme .theme-icon-dark  { display: none; }
+/* SVG theme glyphs — force a theme-aware colour so they stay visible on
+   every toggle button (auth pages, sidebar, floating), regardless of the
+   button's own inherited colour. stroke="currentColor" then follows this. */
+.theme-glyph { display: block; color: var(--color-text-primary); }
 
 /* ── 21. Responsive Breakpoints (mobile-first) ────────────── */
 

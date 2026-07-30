@@ -15,6 +15,7 @@ import CompanyForm from '../components/CompanyForm';
 import AgentProgress from '../components/AgentProgress';
 import { useAnalysis } from '../hooks/useAnalysis';
 import { useSSE } from '../hooks/useSSE';
+import { formatApiError } from '../utils/formatError';
 
 export default function AnalysisPage({ prefillData, onComplete }) {
   const navigate = useNavigate();
@@ -51,8 +52,7 @@ export default function AnalysisPage({ prefillData, onComplete }) {
         setFormError('Unexpected server response. Please try again.');
       }
     } catch (err) {
-      const msg = err.response?.data?.detail || err.message || 'Failed to start analysis. Is the backend running?';
-      setFormError(typeof msg === 'string' ? msg : JSON.stringify(msg));
+      setFormError(formatApiError(err, 'Failed to start analysis. Please try again.'));
     }
   }, [startAnalysis, connect]);
 

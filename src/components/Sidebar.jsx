@@ -16,6 +16,7 @@
  */
 
 import { useAuth } from '../hooks/useAuth';
+import ThemeIcon from './ThemeIcon';
 
 export default function Sidebar({
   id,
@@ -142,8 +143,7 @@ export default function Sidebar({
           aria-label="Toggle colour theme"
           style={{ flexShrink: 0 }}
         >
-          <span className="theme-icon-dark" aria-hidden>☀️</span>
-          <span className="theme-icon-light" aria-hidden>🌙</span>
+          <ThemeIcon />
         </button>
         <button
           className="btn btn-secondary btn--sm"
